@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            padding:30px;
+        }
+
+        h1{
+            text-align:center;
+            color:#333;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            margin-top:30px;
+        }
+
+        th{
+            background:#1e3c72;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:10px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        tr:hover{
+            background:#f1f1f1;
+        }
+
+        .logout{
+            display:inline-block;
+            margin-top:20px;
+            padding:10px 20px;
+            background:red;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Conference Admin Dashboard</h1>
+
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Institute</th>
+    <th>Category</th>
+</tr>
+
+
+{% for user in registrations %}
+
+<tr>
+    <td>{{ user.id }}</td>
+    <td>{{ user.name }}</td>
+    <td>{{ user.email }}</td>
+    <td>{{ user.institute }}</td>
+    <td>{{ user.category }}</td>
+</tr>
+
+{% endfor %}
+
+
+</table>
+
+
+<a class="logout" href="/logout">
+Logout
+</a>
+
+
+</body>
+</html>
